@@ -1,8 +1,8 @@
 ## Assignment 3 by:
 
 # Khamza Zagliev - 413002459
-# Mohammed Hazza
-# Siddaarth Santhosh Kumar
+# Mohammed Hazza - 
+# Siddaarth Santhosh Kumar - 
 
 
 
@@ -10,11 +10,15 @@
 menu = {
     "Drinks": {
           "Cola": 5.0,
-          "Juice": 7.0
+          "Juice": 7.0,
+          "Sprite": 4.0,
+          "Mango-Juice": 8.0
     },
     "Entrees": {
           "Burger": 20.0,
-          "Pizza": 25.0
+          "Pizza": 25.0,
+          "Pasta": 22.0,
+          "Shwerma": 15.0
     },
     "Sides": {
           "Fries": 8.0,
@@ -173,13 +177,8 @@ def print_menu():
         print(f"Total Combo Price: {self.Total_Price} AED")
 
 
-combo1 = Combo("Cola", "Pizza", "Salad")
-
-combo2 = Combo("Juice", "Burger", "Fries")
-
-combo3 = Combo("Cola", "Burger", " ")
-
 order101 = Order(101)
+
 
 def combo_constructor():
 
@@ -189,25 +188,54 @@ def combo_constructor():
     it to the global order101.
     """
 
-    drink = input("Enter Drink: ")
-    entree = input("Enter Entree: ")
-    side = input("Enter Side: ")
+    combo_count = int(input("Enter the amount of combos you need: "))
 
-    a = Combo(drink, entree, side)
+    for i in range(combo_count):
 
-    order101.add_combo(a)
+        drink = input("Enter Drink: ").title().strip()
+        if drink.strip() == "":
+
+            print("No Drink will be added to Combo")
+        elif drink not in menu["Drinks"]:
+
+            print(f"There is no {drink} in our Drink menu")
+            drink = input("Enter Drink: ").title() .strip()
+
+        
+
+        entree = input("Enter Entree: ").title().strip()
+        if entree.strip() == "":
+
+            print("No Entree will be added to Combo")
+        elif entree not in menu["Entrees"]:
+
+            print(f"There is no {entree} in our Entree menu")
+            entree = input("Enter Entree: ").title().strip()
+     
+        side = input("Enter Side: ").title().strip()
+        if side.strip() == "":
+
+            print("No Side will be added to Combo")
+        elif side not in menu["Sides"]:
+
+            print(f"There is no {side} in our Sides menu")
+            entree = input("Enter Sides: ").title().strip()
+       
+        a = Combo(drink, entree, side)
+
+        order101.add_combo(a)
+
+
 
 def main():
 
     """Main entry point: show menu, add sample combos, accept one user combo, and print receipt."""
 
+
     print_menu()
-
-    order101.add_combo(combo1)
-    order101.add_combo(combo2)
-    order101.add_combo(combo3)
-
     combo_constructor()
+
+    #combo_constructor()
 
     order101.display_receipt()
 
